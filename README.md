@@ -4,7 +4,25 @@ A keyboard-first to-do journal in the macOS menu bar, with a calendar beside the
 
 ## Install
 
-Needs macOS 13 and the Xcode command line tools.
+Needs macOS 13.
+
+### Download
+
+1. Download `Logbook.zip` from the [latest release](https://github.com/carve-studio/logbook/releases/latest) and open it.
+2. Move `Logbook.app` to the Applications folder and open it.
+3. macOS blocks the first start, because the app is not notarized by Apple. Open System Settings, Privacy & Security, and choose "Open Anyway".
+
+The command for agents needs one more step:
+
+```bash
+mkdir -p ~/.local/bin && ln -sfn /Applications/Logbook.app/Contents/MacOS/Logbook ~/.local/bin/logbook
+```
+
+The agent skill is the folder `skill` in this repository. The download has no key taps.
+
+### Build
+
+Needs the Xcode command line tools.
 
 ```bash
 git clone https://github.com/carve-studio/logbook.git
@@ -299,6 +317,8 @@ The iPhone app also compiles `Store`, `Sync`, `Poco`, `Details`, `Blocks`, `Focu
 `./build.sh test` sends key and pointer events through the real window against a temporary database. `tests/calendar` covers the calendar and the hints, `tests/main.swift` the rest. Both run side by side in the background. `./build.sh test FOLDER` also writes pictures of each state.
 
 `LOGBOOK_POCO=http://localhost:3000 ./build.sh test` also runs the whole exchange against a local poco. It creates a test account there.
+
+`./build.sh release` builds `build/Logbook.zip`, the download for Apple silicon and Intel.
 
 `./ios/test.sh` tests the model of the iPhone app. `./ios/pictures.sh FOLDER` draws its pages as pictures through Mac Catalyst. Neither needs a simulator.
 

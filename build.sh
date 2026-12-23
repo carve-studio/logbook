@@ -1,5 +1,6 @@
 #!/bin/sh
 # ./build.sh          builds build/Logbook.app
+# ./build.sh release  builds build/Logbook.zip for Apple silicon and Intel, without the sounds
 # ./build.sh test     runs the tests against a temporary database
 # ./build.sh identity creates the certificate that keeps the app's permissions across builds, once
 # ./build.sh install  builds, replaces /Applications/Logbook.app, links the command and the agent skill
@@ -51,11 +52,20 @@ fi
 APP=build/Logbook.app
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-swiftc -Osize -wmo -Xlinker -dead_strip Sources/*.swift -o "$APP/Contents/MacOS/Logbook"
+ARCHS=$(uname -m)
+if [ "$1" = release ]; then ARCHS="arm64 x86_64"; fi
+rm -rf build/arch
+mkdir build/arch
+for arch in $ARCHS; do
+    swiftc -target "$arch-apple-macos13.0" -Osize -wmo -Xlinker -dead_strip Sources/*.swift -o "build/arch/$arch" &
+done
+wait
+# Fails when one of them did not compile.
+(cd build/arch && lipo -create $ARCHS -output "$REPO/$APP/Contents/MacOS/Logbook")
 strip -x "$APP/Contents/MacOS/Logbook"
 cp assets/AppIcon.icns assets/MenuBarIcon.svg assets/fonts/ShantellSans.ttf "$APP/Contents/Resources/"
 cp assets/fonts/OFL.txt "$APP/Contents/Resources/ShantellSans-OFL.txt"
-if [ -d assets/sounds ]; then cp -R assets/sounds "$APP/Contents/Resources/"; fi
+if [ "$1" != release ] && [ -d assets/sounds ]; then cp -R assets/sounds "$APP/Contents/Resources/"; fi
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -78,6 +88,11 @@ if signs; then
 else
     echo "No signing certificate: macOS will ask for the calendar again. ./build.sh identity creates one."
     codesign -fs - "$APP"
+fi
+
+if [ "$1" = release ]; then
+    rm -f build/Logbook.zip
+    ditto -c -k --keepParent "$APP" build/Logbook.zip
 fi
 
 if [ "$1" = install ]; then
