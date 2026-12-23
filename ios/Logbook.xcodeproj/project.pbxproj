@@ -1,0 +1,424 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A00000000000000000000200 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000100 /* Store.swift */; };
+		A00000000000000000000201 /* Sync.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000101 /* Sync.swift */; };
+		A00000000000000000000202 /* Poco.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000102 /* Poco.swift */; };
+		A00000000000000000000203 /* Details.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000103 /* Details.swift */; };
+		A00000000000000000000204 /* Blocks.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000104 /* Blocks.swift */; };
+		A000000000000000000002A9 /* Crumple.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000000000000000001A9 /* Crumple.swift */; };
+		A00000000000000000000205 /* Hand.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000105 /* Hand.swift */; };
+		A00000000000000000000206 /* Focus.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000106 /* Focus.swift */; };
+		A00000000000000000000207 /* Calendars.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000107 /* Calendars.swift */; };
+		A00000000000000000000210 /* ShantellSans.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000110 /* ShantellSans.ttf */; };
+		A00000000000000000000211 /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000111 /* OFL.txt */; };
+		A00000000000000000000208 /* Countdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000108 /* Countdown.swift */; };
+		A00000000000000000000300 /* Countdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000108 /* Countdown.swift */; };
+		A00000000000000000000301 /* Drawing.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000109 /* Drawing.swift */; };
+		A00000000000000000000302 /* Hand.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000105 /* Hand.swift */; };
+		A00000000000000000000303 /* ShantellSans.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000110 /* ShantellSans.ttf */; };
+		A00000000000000000000304 /* FocusWidget.appex in Embed */ = {isa = PBXBuildFile; fileRef = A00000000000000000000052 /* FocusWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A00000000000000000000059 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A00000000000000000000010 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A00000000000000000000051;
+			remoteInfo = FocusWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A00000000000000000000055 /* Embed */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A00000000000000000000304 /* FocusWidget.appex in Embed */,
+			);
+			name = Embed;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		A00000000000000000000002 /* Logbook.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Logbook.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A00000000000000000000100 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Store.swift; path = ../Sources/Store.swift; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000101 /* Sync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Sync.swift; path = ../Sources/Sync.swift; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000102 /* Poco.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Poco.swift; path = ../Sources/Poco.swift; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000103 /* Details.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Details.swift; path = ../Sources/Details.swift; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000104 /* Blocks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Blocks.swift; path = ../Sources/Blocks.swift; sourceTree = SOURCE_ROOT; };
+		A000000000000000000001A9 /* Crumple.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Crumple.swift; path = ../Sources/Crumple.swift; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000105 /* Hand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Hand.swift; path = ../Sources/Hand.swift; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000106 /* Focus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Focus.swift; path = ../Sources/Focus.swift; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000107 /* Calendars.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Calendars.swift; path = ../Sources/Calendars.swift; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000110 /* ShantellSans.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = ShantellSans.ttf; path = ../assets/fonts/ShantellSans.ttf; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000111 /* OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = OFL.txt; path = ../assets/fonts/OFL.txt; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000108 /* Countdown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Countdown.swift; path = Shared/Countdown.swift; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000109 /* Drawing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Drawing.swift; path = Logbook/Drawing.swift; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000052 /* FocusWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FocusWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		A00000000000000000000003 /* Logbook */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Logbook;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000053 /* Widget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Widget;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A00000000000000000000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A00000000000000000000004 = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000003 /* Logbook */,
+				A00000000000000000000053 /* Widget */,
+				A00000000000000000000054 /* App and widget */,
+				A00000000000000000000005 /* Shared with the Mac */,
+				A00000000000000000000006 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A00000000000000000000005 /* Shared with the Mac */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000100 /* Store.swift */,
+				A00000000000000000000101 /* Sync.swift */,
+				A00000000000000000000102 /* Poco.swift */,
+				A00000000000000000000103 /* Details.swift */,
+				A00000000000000000000104 /* Blocks.swift */,
+				A00000000000000000000105 /* Hand.swift */,
+				A000000000000000000001A9 /* Crumple.swift */,
+				A00000000000000000000106 /* Focus.swift */,
+				A00000000000000000000107 /* Calendars.swift */,
+				A00000000000000000000110 /* ShantellSans.ttf */,
+				A00000000000000000000111 /* OFL.txt */,
+			);
+			name = "Shared with the Mac";
+			sourceTree = "<group>";
+		};
+		A00000000000000000000006 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000002 /* Logbook.app */,
+				A00000000000000000000052 /* FocusWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000054 /* App and widget */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000108 /* Countdown.swift */,
+				A00000000000000000000109 /* Drawing.swift */,
+			);
+			name = "App and widget";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A00000000000000000000001 /* Logbook */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000000020 /* Build configuration list for PBXNativeTarget "Logbook" */;
+			buildPhases = (
+				A00000000000000000000007 /* Sources */,
+				A00000000000000000000008 /* Frameworks */,
+				A00000000000000000000009 /* Resources */,
+				A00000000000000000000055 /* Embed */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A00000000000000000000056 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A00000000000000000000003 /* Logbook */,
+			);
+			name = Logbook;
+			productName = Logbook;
+			productReference = A00000000000000000000002 /* Logbook.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A00000000000000000000051 /* FocusWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000000022 /* Build configuration list for PBXNativeTarget "FocusWidget" */;
+			buildPhases = (
+				A00000000000000000000057 /* Sources */,
+				A00000000000000000000058 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A00000000000000000000053 /* Widget */,
+			);
+			name = FocusWidget;
+			productName = FocusWidget;
+			productReference = A00000000000000000000052 /* FocusWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A00000000000000000000010 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2730;
+			};
+			buildConfigurationList = A00000000000000000000021 /* Build configuration list for PBXProject "Logbook" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A00000000000000000000004;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A00000000000000000000006 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A00000000000000000000001 /* Logbook */,
+				A00000000000000000000051 /* FocusWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A00000000000000000000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00000000000000000000210 /* ShantellSans.ttf in Resources */,
+				A00000000000000000000211 /* OFL.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000000058 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00000000000000000000303 /* ShantellSans.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A00000000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00000000000000000000200 /* Store.swift in Sources */,
+				A00000000000000000000201 /* Sync.swift in Sources */,
+				A00000000000000000000202 /* Poco.swift in Sources */,
+				A00000000000000000000203 /* Details.swift in Sources */,
+				A00000000000000000000204 /* Blocks.swift in Sources */,
+				A00000000000000000000205 /* Hand.swift in Sources */,
+				A000000000000000000002A9 /* Crumple.swift in Sources */,
+				A00000000000000000000208 /* Countdown.swift in Sources */,
+				A00000000000000000000207 /* Calendars.swift in Sources */,
+				A00000000000000000000206 /* Focus.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000000057 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00000000000000000000300 /* Countdown.swift in Sources */,
+				A00000000000000000000301 /* Drawing.swift in Sources */,
+				A00000000000000000000302 /* Hand.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A00000000000000000000056 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A00000000000000000000051 /* FocusWidget */;
+			targetProxy = A00000000000000000000059 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A00000000000000000000030 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A00000000000000000000031 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A00000000000000000000032 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.logbook.app.ios;
+				PRODUCT_NAME = Logbook;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A00000000000000000000033 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.logbook.app.ios;
+				PRODUCT_NAME = Logbook;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A00000000000000000000034 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = WidgetInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Logbook;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.logbook.app.ios.focus;
+				PRODUCT_NAME = FocusWidget;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A00000000000000000000035 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = WidgetInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Logbook;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.logbook.app.ios.focus;
+				PRODUCT_NAME = FocusWidget;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A00000000000000000000020 /* Build configuration list for PBXNativeTarget "Logbook" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000032 /* Debug */,
+				A00000000000000000000033 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00000000000000000000021 /* Build configuration list for PBXProject "Logbook" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000030 /* Debug */,
+				A00000000000000000000031 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00000000000000000000022 /* Build configuration list for PBXNativeTarget "FocusWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000034 /* Debug */,
+				A00000000000000000000035 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A00000000000000000000010 /* Project object */;
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000" flood-opacity=".31"/></filter>
+  <g filter="url(#shadow)"><path transform="translate(100 100)" fill="#0B2A40" d="M526.4 0C630.57 0 682.65 0 722.44 20.27A186 186 0 0 1 803.73 101.56C824 141.35 824 193.43 824 297.6L824 526.4C824 630.57 824 682.65 803.73 722.44A186 186 0 0 1 722.44 803.73C682.65 824 630.57 824 526.4 824L297.6 824C193.43 824 141.35 824 101.56 803.73A186 186 0 0 1 20.27 722.44C0 682.65 0 630.57 0 526.4L0 297.6C0 193.43 0 141.35 20.27 101.56A186 186 0 0 1 101.56 20.27C141.35 0 193.43 0 297.6 0Z"/></g>
+  <path fill="#F4B860" d="M322 528C400 522 470 540 512 580C554 540 624 522 702 528A190 190 0 0 0 322 528Z"/>
+  <path fill="none" stroke="#FAF9F6" stroke-width="64" stroke-linecap="round" stroke-linejoin="round" d="M232 610C340 590 450 610 512 670C574 610 684 590 792 610"/>
+</svg>
