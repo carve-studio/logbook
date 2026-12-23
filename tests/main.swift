@@ -173,7 +173,7 @@ app.click(row("Knock"), box: false, twice: false)
 check(sounds { keys("x a z z") } == "tick archive add untick", "archiving and its undo: \(heard)")
 check(sounds { _ = try! store.add("From elsewhere"); app.reload() } == "", "a change from outside is silent")
 keys("z")
-app.click(row("Knock"), box: false, twice: true)
+app.click(row("Knock"), box: false, twice: false); keys("e")
 check(sounds { app.window.firstResponder?.tryToPerform(#selector(NSText.selectAll(_:)), with: nil); type(" "); keys("enter") } == "refuse", "a refused edit has its own sound: \(heard)")
 keys("esc")
 
@@ -352,6 +352,25 @@ func writeInPlace() throws {
     let inText = table.convert(spot(at, 28), to: nil), beside = table.convert(NSPoint(x: 112, y: table.rect(ofRow: row("Order seeds")!).midY), to: nil)
     check(app.window.contentView!.hitTest(inText) === pencil && !app.grabs(inText), "the pointer reaches the editor, and a drag there selects letters")
     check(app.window.contentView!.hitTest(beside) === table, "the other lines keep the pointer")
+    func hit(_ point: NSPoint, _ clicks: Int) {
+        // The view under the pointer takes each click, so the second one goes to the editor that the first one opened.
+        let view = app.window.contentView!.hitTest(point)!
+        for kind in [NSEvent.EventType.leftMouseDown, .leftMouseUp] where view === table || kind == .leftMouseDown {
+            let event = NSEvent.mouseEvent(with: kind, location: point, modifierFlags: [], timestamp: 0, windowNumber: app.window.windowNumber, context: nil, eventNumber: 0, clickCount: clicks, pressure: 1)!
+            if kind == .leftMouseDown { view.mouseDown(with: event) } else { view.mouseUp(with: event) }
+        }
+    }
+    keys("esc"); hit(inText, 1); check(core.mode == .editing(peas) && core.inside == nil, "the first click still writes")
+    hit(inText, 2); check(core.inside == peas && core.mode == .acting && (try! store.item(peas).text) == "Sow peas", "a double click on the text opens the task")
+    app.click(0, box: false, twice: false); check(core.inside == nil && core.selected == peas, "a click on the line above the sheet leads back")
+    let empty = NSPoint(x: table.bounds.maxX - 24, y: inText.y)
+    hit(empty, 1); check(core.mode == .acting && core.inside == nil, "a click beside the text selects")
+    hit(empty, 2); check(core.inside == peas, "a double click beside the text opens the task"); keys("left")
+    keys("e")
+    let again = [NSEvent.EventType.leftMouseDown, .leftMouseUp].map { NSEvent.mouseEvent(with: $0, location: inText, modifierFlags: [], timestamp: 0, windowNumber: app.window.windowNumber, context: nil, eventNumber: 0, clickCount: 2, pressure: 1)! }
+    // The editor waits for the button to come up.
+    NSApp.postEvent(again[1], atStart: true); pencil!.mouseDown(with: again[0])
+    check(core.inside == nil && core.mode == .editing(peas), "a double click in a text that is being written stays there")
     keys("esc"); let down = NSEvent.mouseEvent(with: .leftMouseDown, location: inText, modifierFlags: [], timestamp: 0, windowNumber: app.window.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1)!
     table.mouseDown(with: down); check(core.mode == .editing(peas), "a press of the button on a selected line writes too")
     pencil!.setSelectedRange(NSRange(location: 3, length: 0)); type(" green"); picture("50-in-line")

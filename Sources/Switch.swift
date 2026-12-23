@@ -11,6 +11,8 @@ struct Row: Equatable {
         case question(Report, Agent)
         case result(Report, Agent)
     }
+    /// Whether a double click opens it as a sheet.
+    var opens: Bool { kind == .task && !large }
     /// The inbox and the archive are lines without an entry of their own.
     static let inbox: Int64 = 0, log: Int64 = -1
     var kind: Kind
@@ -874,7 +876,8 @@ final class Switch {
             case .title, .day, nil: if mode != .focusing { write() }
             }
         }
-        if twice, row?.item != nil, mode == .acting, row?.kind == .task || row?.kind == .title { key(.letter("e")) }
+        guard twice, let row, row.item != nil, mode == .acting else { return }
+        if row.opens { key(.right) } else if row.kind == .task || row.kind == .title { key(.letter("e")) }
     }
     /// A click on an icon in the margin. The mode stays.
     func open(_ page: Page) {

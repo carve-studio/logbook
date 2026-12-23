@@ -468,8 +468,9 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTextFieldD
     }
     func click(_ index: Int?, box: Bool, twice: Bool, at point: NSPoint? = nil) {
         let row = index.map { core.rows[$0] }
-        if !box || row?.large == true, let index, let point, let (field, letter) = text(at: point, index) {
+        if !box || row?.large == true, !(twice && row?.opens == true), let index, let point, let (field, letter) = text(at: point, index) {
             act { core.write(field) }
+            pencil.fresh = row?.opens == true
             if core.field == field { pencil.setSelectedRange(NSRange(location: min(letter, (pencil.string as NSString).length), length: 0)) }
             return
         }

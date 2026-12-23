@@ -132,7 +132,7 @@ Task names, subtasks, descriptions and the name of an open project are edited wh
 | Tab, Shift-Tab | Keep it and go to the next or previous text. After the last one comes the bar |
 | Esc | Discard the change |
 
-A click beside the text selects the line. A click on a point ticks the task. A click on a project opens it, and a click on blank space returns to the bar.
+A click beside the text selects the line. A double click on a task or a subtask opens it on its sheet of paper, and a click on the line above the sheet leads back. A click on a point ticks the task. A click on a project opens it, and a click on blank space returns to the bar.
 
 A ticked task turns gray and is struck out with one hand-drawn line, so its text stays readable.
 

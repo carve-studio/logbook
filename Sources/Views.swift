@@ -316,6 +316,13 @@ final class Area: NSTextView {
     /// A name has no line breaks.
     private(set) var isName = false
     private lazy var attributes = Self.attributes
+    /// Whether the click that began the writing can still become a double click, which opens the task.
+    var fresh = false
+    override func mouseDown(with event: NSEvent) {
+        let opens = fresh && event.clickCount == 2
+        fresh = false
+        if opens, let app, let row = app.core.written { app.click(row, box: false, twice: true) } else { super.mouseDown(with: event) }
+    }
 
     /// Takes the place of a drawn text, letter on letter.
     func stand(in row: Row, _ style: RowView.Style, _ text: String) {
