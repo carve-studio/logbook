@@ -363,6 +363,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTextFieldD
         opener.offer = { [unowned self] in daysMenu() }
         choices.picked = { [unowned self] at in act { core.pick(choice: at) } }
         margin.clicked = { [unowned self] page in act { core.open(page) } }
+        margin.missed = { [unowned self] in act { core.leave() } }
         margin.scrolled = { [unowned self] in draw(animated: false) }
         margin.offer = { [unowned self] in iconMenu($0) }
         bar.clicked = { [unowned self] in if core.field != nil { click(nil, box: false, twice: false) } else if !core.takesText { press(.escape) } else { window.makeFirstResponder(core.takesLines ? area : field) } }
@@ -467,6 +468,8 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTextFieldD
         return (.note(task), 0)
     }
     func click(_ index: Int?, box: Bool, twice: Bool, at point: NSPoint? = nil) {
+        // Left of the sheet is as blank as the margin.
+        if core.inside != nil, let point, point.x < Paper.left { return act { core.leave() } }
         let row = index.map { core.rows[$0] }
         if !box || row?.large == true, !(twice && row?.opens == true), let index, let point, let (field, letter) = text(at: point, index) {
             act { core.write(field) }

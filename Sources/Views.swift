@@ -652,7 +652,7 @@ final class MarginView: NSView {
     var active: Switch.Page? { didSet { if active != oldValue { needsDisplay = true } } }
     /// With many projects the icons move under the first one.
     var shift: CGFloat = 0 { didSet { if shift != oldValue { needsDisplay = true; scrolled() } } }
-    var clicked: (Switch.Page) -> Void = { _ in }, scrolled: () -> Void = {}
+    var clicked: (Switch.Page) -> Void = { _ in }, missed: () -> Void = {}, scrolled: () -> Void = {}
     var offer: (Switch.Page) -> NSMenu? = { _ in nil }
     /// The project that is being named, at the place it will take. Without a name it is a point.
     var next: String? { didSet { if next != oldValue { needsDisplay = true } } }
@@ -692,7 +692,7 @@ final class MarginView: NSView {
         return point.x < 70 ? marks.indices.first { abs(middle($0) - point.y) < 26 && ($0 == 0 || middle($0) > 90) } : nil
     }
     func page(at point: NSPoint) -> Switch.Page? { index(at: point).map { marks[$0].page } }
-    override func mouseDown(with event: NSEvent) { if let at = index(event) { clicked(marks[at].page) } else { super.mouseDown(with: event) } }
+    override func mouseDown(with event: NSEvent) { if let at = index(event) { clicked(marks[at].page) } else { missed() } }
     override func rightMouseDown(with event: NSEvent) { if let at = index(event), let menu = offer(marks[at].page) { NSMenu.popUpContextMenu(menu, with: event, for: self) } }
     override func scrollWheel(with event: NSEvent) { shift = min(most, max(0, shift - event.scrollingDeltaY)) }
     override func updateTrackingAreas() {

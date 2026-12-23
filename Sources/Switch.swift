@@ -895,6 +895,28 @@ final class Switch {
             if acting { start(at: nil) }
         }
     }
+    /// A click on blank space in the margin goes one step out: from a subtask to its task, to the list, to All. There it ends.
+    func leave() {
+        news = nil
+        freed = []
+        helping = false
+        attempt {
+            try save()
+            let acting = mode != .writing
+            if let id = inside {
+                up(from: id)
+                selected = id
+                mode = .acting
+                return
+            }
+            if searching { draft = "" }
+            else if page == .archive { leaveArchive() }
+            else if case .group(let id) = page { page = .all; selected = id ?? Row.inbox }
+            else { return }
+            mode = .writing
+            if acting { start(at: selected) }
+        }
+    }
     func tick(_ row: Row) {
         news = nil
         freed = []

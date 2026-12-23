@@ -366,6 +366,19 @@ func writeInPlace() throws {
     let empty = NSPoint(x: table.bounds.maxX - 24, y: inText.y)
     hit(empty, 1); check(core.mode == .acting && core.inside == nil, "a click beside the text selects")
     hit(empty, 2); check(core.inside == peas, "a double click beside the text opens the task"); keys("left")
+    let rim = every(app.window.contentView!, MarginView.self)[0]
+    /// A click on the blank strip right of the icons.
+    func blank() { hit(rim.convert(NSPoint(x: 78, y: rim.bounds.height - 6), to: nil), 1) }
+    let twig = try store.add("Soak them", under: peas); app.reload(); core.show(twig); app.reload(); keys("right")
+    check(core.inside == twig, "a subtask is open")
+    blank(); check(core.inside == peas && core.selected == twig, "a click on the blank margin leaves the subtask")
+    keys("e"); type(" well"); blank(); check(core.inside == nil && core.page == .group(garden.id) && core.selected == peas && (try! store.item(twig).text) == "Soak them well", "then the task, and keeps what was being written")
+    blank(); check(core.page == .all && core.selected == garden.id && core.mode == .acting, "then the project")
+    let kept = try store.folded(); blank(); check(core.page == .all && (try! store.folded()) == kept, "on All it ends and folds nothing")
+    core.open(.group(garden.id)); app.reload(); app.click(nil, box: false, twice: false); blank(); check(core.page == .all && core.mode == .writing, "the bar keeps the keyboard")
+    core.open(.group(garden.id)); app.reload(); core.show(peas); app.reload(); keys("right")
+    hit(table.convert(NSPoint(x: 92, y: table.rect(ofRow: 1).midY), to: nil), 1); check(core.inside == nil && core.selected == peas, "a click just left of the sheet closes it")
+    try store.delete(twig); app.reload(); core.show(peas); app.reload(); check(core.rows[at].id == peas, "the list is as before")
     keys("e")
     let again = [NSEvent.EventType.leftMouseDown, .leftMouseUp].map { NSEvent.mouseEvent(with: $0, location: inText, modifierFlags: [], timestamp: 0, windowNumber: app.window.windowNumber, context: nil, eventNumber: 0, clickCount: 2, pressure: 1)! }
     // The editor waits for the button to come up.
