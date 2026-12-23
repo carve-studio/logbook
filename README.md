@@ -2,6 +2,34 @@
 
 A keyboard-first to-do journal in the macOS menu bar, with a calendar beside the list and a focus timer. One native program without dependencies. Tasks are saved in poco, a local SQLite copy keeps it fast and usable offline.
 
+<p align="center">
+  <img src="docs/screenshots/mac-calendar.png" alt="The list of a project with a line from the selected task to its block in the calendar" width="100%">
+</p>
+
+## Highlights
+
+- **Keyboard first.** Add, move, plan and tick tasks without the mouse. The bar at the bottom lists the keys that work at the moment.
+- **Tasks and appointments side by side.** Drag a task to a time, or press B and write `fri 13 to 15`. Appointments come from the macOS calendar.
+- **Agents report back.** Hand a task to Claude or Codex. Their steps, questions and results appear on the task, and the user accepts or sends back.
+- **"Your turn" comes first.** The first page begins with the questions and results that wait for an answer.
+- **A focus timer.** Rounds of 25 minutes, with the time left in the menu bar.
+- **An iPhone app.** The same list, a calendar and the focus on the lock screen.
+- **Works offline.** Everything is in a local SQLite file. Sync through poco is optional.
+
+<p align="center">
+  <img src="docs/screenshots/mac-your-turn.png" alt="Your turn: a result of an agent on top, then what agents have, then the projects" width="32%">
+  <img src="docs/screenshots/mac-agent.png" alt="A task as a sheet of paper with the steps and a question of an agent" width="32%">
+  <img src="docs/screenshots/mac-focus.png" alt="A running focus with 18 minutes left" width="32%">
+</p>
+
+On the iPhone the day is above the tasks. A task is dragged onto the day to plan it, or handed to an agent.
+
+<p align="center">
+  <img src="docs/screenshots/iphone-day.png" alt="The iPhone app with the day above and the inbox below" width="30%">
+  <img src="docs/screenshots/iphone-plan.png" alt="A task held over the day at 14:00" width="30%">
+  <img src="docs/screenshots/iphone-agent.png" alt="A task with the choice of Claude, Codex or Me" width="30%">
+</p>
+
 ## Install
 
 Needs macOS 13.
